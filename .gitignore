@@ -1,6 +1,12 @@
 node_modules/
 dist/
 build-output/
+build/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+*.apk
+/android/
 android/app/build/
 android/.gradle/
 *.log
