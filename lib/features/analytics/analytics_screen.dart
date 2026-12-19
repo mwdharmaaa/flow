@@ -6,15 +6,8 @@ import 'package:flow/core/widgets/liquid_glass_container.dart';
 import 'package:flow/state/app_state.dart';
 import 'package:flow/features/analytics/widgets/analytics_daily_chart.dart';
 import 'package:flow/features/analytics/widgets/analytics_six_months_chart.dart';
-
-class AnalyticsScreen extends StatefulWidget {
-  final AppState state;
-
-  const AnalyticsScreen({super.key, required this.state});
-
-  @override
-  State<AnalyticsScreen> createState() => _AnalyticsScreenState();
-}
+part 'analytics_screen_analytics_screen.dart';
+part 'analytics_screen_part1.dart';
 
 class _AnalyticsScreenState extends State<AnalyticsScreen> {
   int _selectedTabIndex = 0; // 0 = Expenses, 1 = Income
@@ -272,33 +265,4 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
       );
   }
 
-  Widget _buildTab(String label, int index, bool isDark) {
-    final isSelected = _selectedTabIndex == index;
-    final textPrimary = isDark ? AppTheme.darkTextPrimary : AppTheme.textPrimary;
-    final textSecondary = isDark ? AppTheme.darkTextSecondary : AppTheme.subtle;
-    final accentColor = isDark ? AppTheme.darkAccentPrimary : AppTheme.primary;
-
-    return GestureDetector(
-      onTap: () => setState(() => _selectedTabIndex = index),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            label,
-            style: TextStyle(
-              fontSize: 15,
-              fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
-              color: isSelected ? textPrimary : textSecondary,
-            ),
-          ),
-          const SizedBox(height: 6),
-          Container(
-            height: 2.5,
-            width: 70,
-            color: isSelected ? accentColor : Colors.transparent,
-          ),
-        ],
-      ),
-    );
-  }
 }

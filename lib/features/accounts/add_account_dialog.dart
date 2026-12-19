@@ -3,20 +3,8 @@ import 'package:flow/core/theme/app_theme.dart';
 import 'package:flow/core/formatters/currency_formatter.dart';
 import 'package:flow/core/formatters/thousands_separator_input_formatter.dart';
 import 'package:flow/models/account_model.dart';
-
-class AddAccountDialog extends StatefulWidget {
-  final Function(AccountModel) onSave;
-  final String currency;
-
-  const AddAccountDialog({
-    super.key,
-    required this.onSave,
-    this.currency = 'IDR',
-  });
-
-  @override
-  State<AddAccountDialog> createState() => _AddAccountDialogState();
-}
+part 'add_account_dialog_add_account_dialog.dart';
+part 'add_account_dialog_part1.dart';
 
 class _AddAccountDialogState extends State<AddAccountDialog> {
   final _nameController = TextEditingController();
@@ -32,23 +20,6 @@ class _AddAccountDialogState extends State<AddAccountDialog> {
     0xFFF43F5E,
     0xFF06B6D4,
   ];
-
-  void _submit() {
-    final name = _nameController.text.trim();
-    if (name.isEmpty) return;
-    final balance = CurrencyFormatter.parseAmount(_balanceController.text, currency: widget.currency);
-
-    final acc = AccountModel(
-      id: 'acc_${DateTime.now().millisecondsSinceEpoch}',
-      name: name,
-      type: _type,
-      balance: balance,
-      colorValue: _colorValue,
-    );
-
-    widget.onSave(acc);
-    Navigator.of(context).pop();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -137,15 +108,4 @@ class _AddAccountDialogState extends State<AddAccountDialog> {
     );
   }
 
-  InputDecoration _inputDecoration(String label) {
-    return InputDecoration(
-      labelText: label,
-      labelStyle: const TextStyle(color: AppTheme.subtle, fontSize: 12),
-      filled: true,
-      fillColor: const Color(0xFFF6F9FD),
-      contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-      border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: const BorderSide(color: AppTheme.border)),
-      enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: const BorderSide(color: AppTheme.border)),
-    );
-  }
 }

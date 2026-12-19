@@ -7,55 +7,12 @@ import 'package:flow/features/accounts/add_account_dialog.dart';
 import 'package:flow/features/accounts/adjust_balance_dialog.dart';
 import 'package:flow/features/accounts/delete_account_dialog.dart';
 import 'package:flow/core/widgets/currency_picker_modal.dart';
+part 'accounts_screen_part1.dart';
 
 class AccountsScreen extends StatelessWidget {
   final AppState state;
 
   const AccountsScreen({super.key, required this.state});
-
-  IconData _getAccountIcon(String type) {
-    switch (type) {
-      case 'bank':
-        return Icons.account_balance_outlined;
-      case 'ewallet':
-        return Icons.phone_android_outlined;
-      case 'investment':
-        return Icons.savings_outlined;
-      default:
-        return Icons.account_balance_wallet_outlined;
-    }
-  }
-
-  void _confirmDeleteAccount(BuildContext context, dynamic acc) {
-    if (state.accounts.length <= 1) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Cannot delete the only wallet. At least one wallet is required.'),
-          duration: Duration(seconds: 2),
-        ),
-      );
-      return;
-    }
-
-    showDialog(
-      context: context,
-      builder: (_) => DeleteAccountDialog(
-        account: acc,
-        currency: state.currency,
-        onConfirm: () {
-          final ok = state.deleteAccount(acc.id);
-          if (ok) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text('Wallet "${acc.name}" deleted'),
-                duration: const Duration(seconds: 2),
-              ),
-            );
-          }
-        },
-      ),
-    );
-  }
 
   @override
   Widget build(BuildContext context) {

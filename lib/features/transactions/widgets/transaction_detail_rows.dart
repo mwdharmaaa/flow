@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:flow/core/theme/app_theme.dart';
+part 'transaction_detail_rows_part1.dart';
 
 class TransactionDetailRows extends StatelessWidget {
   final String? walletName;
@@ -25,15 +26,6 @@ class TransactionDetailRows extends StatelessWidget {
     required this.onExcludeChanged,
     required this.isDark,
   });
-
-  String _formatDate(DateTime dt) {
-    final now = DateTime.now();
-    final isToday = dt.year == now.year && dt.month == now.month && dt.day == now.day;
-    if (isToday) {
-      return 'Today, ${DateFormat('d MMM').format(dt)}';
-    }
-    return DateFormat('d MMM yyyy').format(dt);
-  }
 
   @override
   Widget build(BuildContext context) {

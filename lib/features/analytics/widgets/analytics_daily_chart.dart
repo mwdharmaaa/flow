@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 import 'package:flow/core/theme/app_theme.dart';
 import 'package:flow/core/formatters/currency_formatter.dart';
 import 'package:flow/models/transaction_model.dart';
+part 'analytics_daily_chart_dotted_line_painter.dart';
 
 class AnalyticsDailyChart extends StatelessWidget {
   final List<TransactionModel> transactions;
@@ -177,27 +178,4 @@ class AnalyticsDailyChart extends StatelessWidget {
       ],
     );
   }
-}
-
-class DottedLinePainter extends CustomPainter {
-  final Color color;
-
-  DottedLinePainter({required this.color});
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = color
-      ..strokeWidth = 1;
-    const dashWidth = 4.0;
-    const dashSpace = 3.0;
-    double startX = 0;
-    while (startX < size.width) {
-      canvas.drawLine(Offset(startX, 0), Offset(startX + dashWidth, 0), paint);
-      startX += dashWidth + dashSpace;
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }

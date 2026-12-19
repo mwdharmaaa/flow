@@ -10,26 +10,8 @@ import 'package:flow/features/voice/voice_assistant_modal.dart';
 import 'package:flow/core/widgets/flow_logo.dart';
 import 'package:flow/core/widgets/liquid_glass_container.dart';
 import 'package:flow/core/widgets/currency_picker_modal.dart';
-
-class DashboardHero extends StatefulWidget {
-  final double monthExpense;
-  final String currency;
-  final DateTime currentMonth;
-  final VoidCallback onAddTransaction;
-  final AppState state;
-
-  const DashboardHero({
-    super.key,
-    required this.monthExpense,
-    required this.currency,
-    required this.currentMonth,
-    required this.onAddTransaction,
-    required this.state,
-  });
-
-  @override
-  State<DashboardHero> createState() => _DashboardHeroState();
-}
+part 'dashboard_hero_dashboard_hero.dart';
+part 'dashboard_hero_part1.dart';
 
 class _DashboardHeroState extends State<DashboardHero> {
   bool _isHidden = false;
@@ -270,97 +252,4 @@ class _DashboardHeroState extends State<DashboardHero> {
   );
 }
 
-  Widget _buildCurrencyPill(String currency, bool isDark) {
-    return GestureDetector(
-      onTap: () => CurrencyPickerModal.show(context, widget.state),
-      child: LiquidGlassContainer(
-        isDark: isDark,
-        radius: 20,
-        elevated: true,
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              currency,
-              style: TextStyle(
-                fontSize: 11,
-                fontWeight: FontWeight.bold,
-                color: isDark ? AppTheme.darkAccentPrimary : AppTheme.primary,
-              ),
-            ),
-            const SizedBox(width: 3),
-            Icon(
-              Icons.keyboard_arrow_down_rounded,
-              size: 14,
-              color: isDark ? AppTheme.darkAccentPrimary : AppTheme.primary,
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildPill(String text, bool isDark) {
-    return LiquidGlassContainer(
-      isDark: isDark,
-      radius: 20,
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-      child: Text(
-        text,
-        style: TextStyle(
-          fontSize: 11,
-          fontWeight: FontWeight.bold,
-          color: isDark ? AppTheme.darkTextPrimary : AppTheme.textPrimary,
-        ),
-      ),
-    );
-  }
-
-  Widget _buildBadgePill(String text, bool isDark) {
-    return LiquidGlassContainer(
-      isDark: isDark,
-      radius: 20,
-      elevated: true,
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-      child: Text(
-        text,
-        style: TextStyle(
-          fontSize: 11,
-          fontWeight: FontWeight.bold,
-          color: isDark ? AppTheme.darkAccentPrimary : AppTheme.primary,
-        ),
-      ),
-    );
-  }
-
-  Widget _buildActionPill({
-    required IconData icon,
-    required String label,
-    required VoidCallback onTap,
-    required bool isDark,
-  }) {
-    return LiquidGlassContainer(
-      isDark: isDark,
-      height: 48,
-      radius: 26,
-      elevated: true,
-      onTap: onTap,
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(icon, size: 18, color: isDark ? AppTheme.darkAccentPrimary : AppTheme.primary),
-          const SizedBox(width: 8),
-          Text(
-            label,
-            style: TextStyle(
-              fontSize: 13,
-              fontWeight: FontWeight.bold,
-              color: isDark ? AppTheme.darkTextPrimary : AppTheme.textPrimary,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
 }

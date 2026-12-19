@@ -1,22 +1,8 @@
 import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flow/core/theme/app_theme.dart';
-
-class ReceiptViewfinder extends StatefulWidget {
-  final bool isScanning;
-  final Uint8List? imageBytes;
-  final VoidCallback? onRetake;
-
-  const ReceiptViewfinder({
-    super.key,
-    this.isScanning = false,
-    this.imageBytes,
-    this.onRetake,
-  });
-
-  @override
-  State<ReceiptViewfinder> createState() => _ReceiptViewfinderState();
-}
+part 'receipt_viewfinder_receipt_viewfinder.dart';
+part 'receipt_viewfinder_part1.dart';
 
 class _ReceiptViewfinderState extends State<ReceiptViewfinder>
     with SingleTickerProviderStateMixin {
@@ -179,18 +165,4 @@ class _ReceiptViewfinderState extends State<ReceiptViewfinder>
   );
 }
 
-  Widget _buildCorner({required bool isTop, required bool isLeft}) {
-    return Container(
-      width: 16,
-      height: 16,
-      decoration: BoxDecoration(
-        border: Border(
-          top: isTop ? const BorderSide(color: AppTheme.primary, width: 2.5) : BorderSide.none,
-          bottom: !isTop ? const BorderSide(color: AppTheme.primary, width: 2.5) : BorderSide.none,
-          left: isLeft ? const BorderSide(color: AppTheme.primary, width: 2.5) : BorderSide.none,
-          right: !isLeft ? const BorderSide(color: AppTheme.primary, width: 2.5) : BorderSide.none,
-        ),
-      ),
-    );
-  }
 }
