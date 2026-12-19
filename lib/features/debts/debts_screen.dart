@@ -194,6 +194,7 @@ class DebtsScreen extends StatelessWidget {
                     ),
             ),
           ],
+          ),
         ),
       ),
     );
